@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf5e9">
+  <title>Pocket Press — PDF to Kindle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">✷</span> Pocket Press</a>
+    <a href="#help" class="nav-link">How it works <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>From PDF <span>to <em>Kindle</em></span></h1>
+        <p>Bring your finished manuscript. Leave with an EPUB, a cover and a listing you can take straight to Kindle Direct Publishing.</p>
+      </div>
+      <div class="shelf" aria-hidden="true">
+        <span class="spark spark-left">✦</span><span class="spark spark-right">✧</span>
+        <div class="stack lower"></div><div class="stack upper"></div>
+        <div class="little-book"><span class="eyes">● &nbsp; ●</span><span class="smile"></span><span class="cheek left"></span><span class="cheek right"></span></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="workspace-title">
+      <div class="section-head">
+        <h2 id="workspace-title">Make your ebook</h2>
+        <output id="timer" hidden>00:00 elapsed</output>
+      </div>
+      <form id="source-form">
+        <fieldset class="modes">
+          <legend>How should your book look?</legend>
+          <div class="mode-options">
+            <label class="mode"><input type="radio" name="mode" value="manuscript" checked><span><strong>Reflowable</strong><small>Edit chapters and let readers resize text. Best for novels and essays.</small></span></label>
+            <label class="mode"><input type="radio" name="mode" value="fixed"><span><strong>Fixed layout</strong><small>Keep colours, pictures and spacing in place. Best for illustrated pages.</small></span></label>
+          </div>
+        </fieldset>
+
+        <label id="ai-option" hidden>
+          <input type="checkbox" id="use-ai">
+          <span><strong>Draft my listing with <span id="provider">AI</span></strong>
+          <small>Send the title and up to 6,000 characters of extracted text to the selected AI service for a blurb, keywords and category ideas. Leave off for rule-based suggestions.</small><small id="gemini-notice" hidden>Google may use free-tier content to improve its products. Leave unchecked for confidential manuscripts.</small></span>
+        </label>
+        <label class="drop" id="drop" for="pdf">
+          <input id="pdf" type="file" accept=".pdf,application/pdf">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong id="file-name">Choose a PDF or drop it here</strong>
+          <small id="file-guide">Selectable text · up to 4 MB · 150 pages</small>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="text-button" id="sample">Use a sample PDF</button>
+          <button type="submit" class="primary" id="read" disabled>Read my PDF <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+      <p class="message" id="status" role="status" hidden></p>
+      <p class="message error" id="error" role="alert" hidden></p>
+
+      <section id="editor" class="subsection" hidden aria-labelledby="editor-title">
+        <div class="section-head"><h2 id="editor-title">Review your book</h2><span id="source-summary" class="quiet"></span></div>
+        <div id="warnings" class="message" hidden></div>
+        <figure id="fixed-preview" hidden>
+          <img id="first-page" alt="First page of your manuscript">
+          <figcaption>First page preview · Check small text in Kindle Previewer before publishing.</figcaption>
+        </figure>
+        <form id="book-form">
+          <div class="book-fields">
+            <label>Book title<input id="title" maxlength="160" required></label>
+            <label>Author<input id="author" placeholder="Your name or pen name" maxlength="100" required></label>
+          </div>
+          <section class="listing">
+            <h3>Draft your listing</h3>
+            <p id="draft-hint" class="quiet"></p>
+            <label class="full-field">Book description<textarea id="description" rows="4" maxlength="4000" placeholder="Give readers a reason to open this book." required></textarea></label>
+            <div class="book-fields">
+              <label>Keywords <small>Up to seven search phrases, one per line.</small>
+                <textarea id="keywords" rows="7" placeholder="One phrase per line"></textarea>
+              </label>
+              <label>Category ideas <small>Choose matching categories in KDP.</small>
+                <textarea id="categories" rows="3" placeholder="One subject per line"></textarea>
+              </label>
+            </div>
+            <div class="book-fields">
+              <label>Primary store<select id="store"><option value="INR">Amazon.in · INR</option><option value="USD">Amazon.com · USD</option></select></label>
+              <label>Planned list price (optional)<input id="price" type="number" step="0.01" min="0.01" max="10999" placeholder="Decide in KDP"></label>
+            </div>
+            <p class="quiet" id="price-note"></p>
+            <a class="quiet" href="https://kdp.amazon.com/en_US/help/topic/G200634560" target="_blank" rel="noopener noreferrer">Check KDP price limits ↗</a>
+          </section>
+          <div id="chapters" class="chapters"></div>
+          <div class="form-actions">
+            <button type="button" class="text-button" id="add">+ Add a chapter</button>
+            <button type="submit" class="primary" id="export">Build my publishing kit <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section id="handoff" class="subsection" hidden aria-labelledby="handoff-title">
+        <div class="section-head"><h2 id="handoff-title">Your publishing kit</h2><span class="quiet" id="kit-size"></span></div>
+        <div class="handoff-layout">
+          <img id="cover-preview" alt="Generated book cover">
+          <div>
+            <div class="downloads">
+              <a class="primary" id="download-kit" download>Download kit (.zip) ↓</a>
+              <button class="secondary" type="button" id="flip">Flip through book</button>
+            </div>
+            <p>Unzip your kit for the book, cover, listing details and publishing checklist.</p>
+            <div class="downloads singles">
+              <a class="text-button" id="download-epub" download>EPUB ↓</a>
+              <a class="text-button" id="download-cover" download>Cover ↓</a>
+              <button class="text-button" id="copy" type="button">Copy full listing</button>
+            </div>
+          </div>
+        </div>
+        <details class="copy-panel" open>
+          <summary>Copy to your KDP listing</summary>
+          <div id="copy-fields"></div>
+          <p id="clipboard-status" role="status" class="quiet"></p>
+        </details>
+        <section class="checklist">
+          <div class="section-head"><h3>Before you publish</h3><span class="quiet" id="checked"></span></div>
+          <div id="tasks"></div>
+          <p class="quiet">Only you can submit the book. Pocket Press never signs in to Amazon.</p>
+          <a href="https://kdp.amazon.com/bookshelf" class="primary" target="_blank" rel="noopener noreferrer">Open KDP Bookshelf ↗</a>
+        </section>
+        <div class="receipt">
+          <button type="button" class="text-button" id="confirm">I see “In Review” in KDP</button>
+          <p id="timings" class="quiet" aria-live="polite"></p>
+        </div>
+      </section>
+    </section>
+
+    <section class="help" id="help" aria-labelledby="help-title">
+      <h2 id="help-title">How it works</h2>
+      <ol>
+        <li>
+          <h3>Choose your PDF</h3>
+          <p>Choose a layout and upload your finished PDF, or try a sample.</p>
+        </li>
+        <li>
+          <h3>Review your book</h3>
+          <p>Check your chapters or fixed page preview, add your byline and refine the suggested listing.</p>
+        </li>
+        <li>
+          <h3>Submit on Kindle</h3>
+          <p>Download the kit, copy the listing into KDP and upload the EPUB and cover. Preview, price and submit.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer class="wrap">Pocket Press <span aria-hidden="true">✷</span> A little workshop for ebooks.</footer>
+  <dialog id="reader" aria-label="Book preview">
+    <div class="reader-bar"><strong>Book preview</strong><button id="close-reader" class="text-button">Close</button></div>
+    <div id="paper"></div>
+    <div class="reader-bar">
+      <button id="previous" class="secondary" aria-label="Previous page">←</button>
+      <span id="location" aria-live="polite"></span>
+      <button id="next" class="secondary" aria-label="Next page">→</button>
+    </div>
+  </dialog>
+</body>
+</html>
