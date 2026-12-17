@@ -1,42 +1,34 @@
 # Pocket Press
 
-[Open Pocket Press](https://mypocketpress.vercel.app)
+Turn a finished PDF into a Kindle publishing kit with an EPUB, a cover, an editable book listing and a checklist.
 
-Turn a finished English PDF into an EPUB, cover, editable book listing and publishing checklist. Choose **Reflowable** for adjustable text and chapter editing or **Fixed layout** to preserve page designs and illustrations.
+**[Try Pocket Press](https://mypocketpress.vercel.app)** · Choose **Use a sample PDF** to explore the app without an Amazon account.
 
-## Use the app
+![Pocket Press showing the two layout choices and PDF upload area](docs/screenshots/workshop.png)
 
-1. Upload a PDF up to 4 MB and 150 pages, or choose a sample.
-2. Review your manuscript, byline and listing. Check the book preview.
-3. Download and unzip the publishing kit. Upload the EPUB and cover separately in Amazon KDP, review the settings and submit from your account.
+## Choose how your book reads
 
-Fixed pages use images and preserve a text layer when available. Scans remain images. Check complex diagrams, tables and reading order in Kindle Previewer.
+- **Reflowable** lets you edit chapters and gives readers control over text size. It works best for novels, essays and other text-heavy books.
+- **Fixed layout** keeps illustrations, colours and text in their original positions. It works best for picture books and illustrated guides. Check that small print is readable on a phone.
 
-## Run locally
+Upload an English PDF up to 4 MB and 150 pages, then select **Read my PDF**.
 
-Use Python 3.12.
+## Prepare your listing
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m uvicorn main:app --reload
-```
+Check the title and byline, refine the description and choose search phrases that fit your readers. You can also plan a price for the Indian or US store.
 
-Open http://127.0.0.1:8000.
+![The Night Library sample with an editable description, keywords, category and price](docs/screenshots/listing.png)
 
-## Optional AI listings
+AI drafting is optional. If you enable it, the app shares the title and up to 6,000 characters of text with the named AI provider. Leave it off to use the built-in suggestions.
 
-The default workflow needs no API key. To enable AI drafts, set `GEMINI_API_KEY`, `GROQ_API_KEY` or `XAI_API_KEY` in the server environment, in that order of preference. Restart the server or redeploy after changes. Keep credentials out of source control.
+## Preview and publish
 
-Hosted conversions send the PDF to the server. Opting into AI sends the title and up to 6,000 characters of text to the named provider. Review its pricing and data terms first. Use local mode with AI off for confidential manuscripts.
+Select **Build my publishing kit**, then **Flip through book** to check the pages before downloading.
 
-## Tests
+<p align="center">
+  <img src="docs/screenshots/preview.png" width="360" alt="An illustrated page from The Night Library in the fixed-layout preview">
+</p>
 
-```sh
-.venv/bin/python -m pip install httpx
-.venv/bin/python -m unittest discover -s tests
-```
+![Publishing kit with the generated cover, ZIP download and individual file links](docs/screenshots/kit.png)
 
-## Deployment
-
-Deploy the FastAPI entry point in `main.py` from the project root. Check hosting and dependency licences before commercial use. PyMuPDF offers AGPL and commercial licensing. Lato is distributed under the licence in `assets/OFL.txt`.
+Unzip the kit and upload the EPUB and cover separately to [Kindle Direct Publishing](https://kdp.amazon.com/bookshelf). Copy the listing details, check the Kindle preview and follow the checklist to review rights, disclosures and pricing. You submit the book from your own Amazon account.
